@@ -145,7 +145,10 @@ footer li a{display:inline-flex;align-items:center;min-height:44px}
 .stub a:hover,.day .stub a:hover,.pass .mail:hover{color:#a8480a}
 .stamp{position:absolute;right:20px;bottom:18px;padding:9px 14px 7px;border:4px double #b3261e;border-radius:10px;color:#b3261e;font:800 25px/.95 var(--sten);text-transform:uppercase;text-align:center;opacity:0;transform:rotate(-13deg) scale(2.2);mix-blend-mode:multiply;pointer-events:none}
 .aboard .stamp{opacity:.88;transform:rotate(-13deg);transition:transform .28s cubic-bezier(.5,0,.9,.5),opacity .12s}
-footer .said{min-height:1.5em;margin-top:12px}
+footer .said{min-height:1.5em;margin:0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px}
+.up{flex:none;width:52px;height:52px;padding:0;justify-content:center}.btn.up svg{width:26px;height:26px;flex:none;transition:transform .2s}.up:hover svg{transform:translateY(-3px)}
+.day .sign a.up,.day .sign a.up:hover{color:#ffd79a}
 footer{padding-block:96px 40px}
 .motion .ticket{transition:transform 1s cubic-bezier(.2,.9,.3,1.15),opacity .5s}
 .motion .ticket.wait{opacity:0;transform:translateY(90px) rotate(5deg)}
@@ -247,7 +250,7 @@ body,nav a,h2 i,.meta,.lead,h1{transition:color .9s}
     </div>
     <div class="stub"><a href="https://github.com/Rifat121">GitHub</a><a href="https://www.linkedin.com/in/jahedul-alam-rifat-85a850176/">LinkedIn</a><a href="Jahedul_Alam_Rifat_Resume.pdf">Resume</a></div>
   </div></div>
-  <p class="said" role="status"></p>
+  <div class="foot"><p class="said" role="status"></p><a class="btn plate up" id="up" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 20V5M5 11.5 12 4.5l7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></div>
 </div></footer>
 
 <script>
@@ -277,14 +280,17 @@ body,nav a,h2 i,.meta,.lead,h1{transition:color .9s}
   const button = document.getElementById('motion');
   const label = () => { const on = root.classList.contains('motion'); button.textContent = on ? 'Full motion' : 'Calm sea'; button.setAttribute('aria-pressed', on); };
   const flip = () => { const on = root.classList.toggle('motion'); try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch {} label(); dispatchEvent(new Event('motionchange')); };
-  button.addEventListener('click', flip); document.getElementById('start').addEventListener('click', () => {
-    // Turn on full motion and sail to the port; any scroll, touch or key hands control back
-    if (!root.classList.contains('motion')) flip();
-    const from = scrollY, to = document.getElementById('work').getBoundingClientRect().top + from, stops = ['wheel', 'touchstart', 'keydown', 'pointerdown']; let begin = 0, live = true;
+  button.addEventListener('click', flip); label();
+  // Sail the page to a point; any scroll, touch or key hands control back
+  const sailTo = (to, ms) => {
+    const from = scrollY, stops = ['wheel', 'touchstart', 'keydown', 'pointerdown']; let begin = 0, live = true;
     const end = () => { live = false; root.style.scrollBehavior = ''; stops.forEach(n => removeEventListener(n, end)); };
     stops.forEach(n => addEventListener(n, end, {passive: true})); root.style.scrollBehavior = 'auto';
-    requestAnimationFrame(function sail(now) { if (!live) return; begin ||= now; const k = Math.min((now - begin) / 3600, 1); scrollTo(0, from + (to - from) * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); k < 1 ? requestAnimationFrame(sail) : end(); });
-  }); label();
+    requestAnimationFrame(function sail(now) { if (!live) return; begin ||= now; const k = Math.min((now - begin) / ms, 1); scrollTo(0, from + (to - from) * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); k < 1 ? requestAnimationFrame(sail) : end(); });
+  };
+  document.getElementById('start').addEventListener('click', () => { if (!root.classList.contains('motion')) flip(); sailTo(document.getElementById('work').getBoundingClientRect().top + scrollY, 3600); });
+  // Back to top: sails home in full motion, and simply jumps in the calm version
+  document.getElementById('up').addEventListener('click', e => { if (root.classList.contains('motion')) { e.preventDefault(); sailTo(0, 2600); } });
 
   const sky = document.getElementById('sky');
   const named = () => { const day = root.classList.contains('day'); sky.querySelector('span').textContent = day ? 'Day' : 'Night'; sky.setAttribute('aria-label', day ? 'Day. Switch to night' : 'Night. Switch to day'); document.querySelector('meta[name=theme-color]').content = day ? '#e6f3f7' : '#030817'; };
