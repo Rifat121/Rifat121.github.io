@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio of Jahedul Alam</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css"
+      integrity="sha256-46qynGAkLSFpVbEBog43gvNhfrOj+BmwXdxFgVK/Kvc="
+      crossorigin="anonymous"
+    />
+    <link
+      rel="shortcut icon"
+      href="https://cdn-icons-png.flaticon.com/512/6819/6819098.png"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="img/rifat.jpeg" alt="" />
+      </div>
+      <button class="nav-toggle" aria-label="toggle navigation">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
+          <li class="nav__item">
+            <a href="#services" class="nav__link">Works</a>
+          </li>
+          <li class="nav__item">
+            <a href="#work" class="nav__link">Designs</a>
+          </li>
+          <li class="nav__item">
+            <a href="#about" class="nav__link">About Me</a>
+          </li>
+          <li class="nav__item">
+            <a href="#contantMe" class="nav__link">Contact Me</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <section class="intro content-element" id="home">
+      <h1 class="section__title section__title-intro">
+        Hi! I am <br />
+        <strong>
+          <a href="mailto:jahedulalamrifat@gmail.com" class="footer__link"
+            >Jahedul Alam</a
+          >
+        </strong>
+      </h1>
+      <p class="section__subtitle section__subtitle--intro">
+        Software Engineer
+      </p>
+      <p class="section__subtitle section__subtitle--intro sub--intro">
+        <a
+          href="../Jahedul_Alam_Rifat_Resume.pdf"
+          download="CV_Jahedul_Alam_Rifat"
+          >My Resume <i class="fa fa-cloud-download-alt"></i
+        ></a>
+      </p>
+      <img
+        src="images/rifat.jpeg"
+        alt="A Dp of Jahedul Alam"
+        class="intro__img"
+      />
+    </section>
+
+    <section class="my-services content-element" id="services">
+      <h2 class="section__title section__title-services">What I do</h2>
+      <div class="services">
+        <div class="service">
+          <h3 style="color: var(--clr-accent)">Website Development</h3>
+          <p>
+            I can provide professional level design for your work/personal
+            website. Responsive websites are now hot topic all over the place.
+            Also, Website template can be easily converted to mobile appliation.
+          </p>
+        </div>
+
+        <div class="service">
+          <h3 style="color: var(--clr-accent)">Backend Development</h3>
+          <p>
+            I can help establishing strong backend for your existing website
+            ensuring security of your personal information. Backend having
+            proper relation to the Front-end of any project assure high level
+            User satisfaction. I have solid Foundation in one of the most famous
+            environment <strong>Node.js.</strong>
+          </p>
+        </div>
+
+        <div class="service">
+          <h3 style="color: var(--clr-accent)">Machine Learning Engineer</h3>
+          <p>
+            I have completed several projects on Machine Learning using
+            different machine learning algorithms. I also have solid foundation
+            in Python language which has extensive choice of tools and enumerous
+            number of libraries that support <u>Computer Vision</u>,
+            <u>Natural Language Processing(NLP)</u>, and many more ML programs.
+            It allows developers to perform computations on Tensors with GPU
+            acceleration and also helps in creating computational graphs.
+          </p>
+        </div>
+      </div>
+      <a href="#work" class="btn">My Work</a>
+    </section>
+
+    <section class="about-me content-element" id="about">
+      <h2 class="section__title section__title--about">Who I am</h2>
+      <p class="section__subtitle section__subtitle--about">
+        Web Developer | Machine Learning Engineer
+      </p>
+
+      <div class="about-me__body">
+        <p>
+          I am an enthusiastic, self-motivated, reliable, responsible and
+          hard-working person. With a solid foundation in programming languages
+          such as C, C++, JavaScript, and Python, I possess a strong
+          understanding of software development principles and algorithms. I am
+          eager to apply my knowledge and collaborate with teams to develop
+          innovative solutions that make a positive impact. With excellent
+          communication skills and a passion for continuous learning, I am
+          committed to professional growth and contributing to the success of
+          any organization I join.
+        </p>
+      </div>
+
+      <img src="images/long2.png" alt="sample photo" class="about-me__img" />
+    </section>
+
+    <section class="my-work content-element" id="work">
+      <h2 class="section__title">My Work</h2>
+      <p class="section__subtitle"></p>
+
+      <div class="portfolio">
+        <a href="portfolio-item.html" class="portfolio__item">
+          <img src="images/ai-pic3.webp" alt="" class="portfolio__img" />
+          <p class="portfolio__item--text">Machine Learning Project</p>
+        </a>
+        <a
+          href="https://quote-generator-js.000webhostapp.com/"
+          class="portfolio__item"
+        >
+          <img src="images/quote.png" alt="" class="portfolio__img" />
+          <p class="portfolio__item--text">Random Quote Generator</p>
+        </a>
+        <a
+          href="http://currency-convert.infinityfreeapp.com/"
+          class="portfolio__item"
+        >
+          <img src="images/currency.png" alt="" class="portfolio__img" />
+          <p class="portfolio__item--text">Real-Time Currency Converter</p>
+        </a>
+        <a href="http://pokemon-viewer-one.vercel.app/" class="portfolio__item">
+          <img src="images/start-project1.webp" alt="" class="portfolio__img" />
+          <p class="portfolio__item--text">Pokemon Viewer App</p>
+        </a>
+        <a
+          href="https://github.com/Rifat121/MessExpenseTracker"
+          class="portfolio__item"
+        >
+          <img src="images/expense_bg.jpg" alt="" class="portfolio__img" />
+          <p class="portfolio__item--text">Mess Expense Calculator</p>
+        </a>
+        <a
+          href="http://space-info.infinityfreeapp.com/"
+          class="portfolio__item"
+        >
+          <img src="images/space-bg1.webp" alt="" class="portfolio__img" />
+          <p class="portfolio__item--text">Space Info Website(Upcoming)</p>
+        </a>
+        <a href="#" class="portfolio__item">
+          <img src="images/shop-online.webp" alt="" class="portfolio__img" />
+          <p class="portfolio__item--text">More Soon...</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer" id="contactMe">
+      <a href="mailto:jahedulalamrifat@gmail.com" class="footer__link"
+        >Jahedul Alam</a
+      >
+      <ul class="social-list">
+        <li class="social-list__item">
+          <a href="https://github.com/Rifat121" class="social-list__link">
+            <i class="fab fa-github"></i>
+          </a>
+        </li>
+        <li class="social-list__item">
+          <a
+            href="https://www.facebook.com/Jahedul.Alam.Rifat"
+            class="social-list__link"
+          >
+            <i class="fab fa-facebook"></i>
+          </a>
+        </li>
+        <li class="social-list__item">
+          <a
+            href="https://www.facebook.com/Jahedul.Alam.Rifat"
+            class="social-list__link"
+          >
+            <i class="fab fa-facebook-messenger"></i>
+          </a>
+        </li>
+        <li class="social-list__item">
+          <a
+            href="https://www.linkedin.com/in/jahedul-alam-rifat-85a850176/"
+            class="social-list__link"
+          >
+            <i class="fab fa-linkedin"></i>
+          </a>
+        </li>
+      </ul>
+    </footer>
+    <script src="js/index.js"></script>
+  </body>
+</html>
