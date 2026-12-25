@@ -62,7 +62,6 @@ h1{font-size:clamp(34px,3.6vw,54px)}
 .btn:hover{color:#1a1206;filter:brightness(1.15)}
 .plate,.plate:hover{position:relative;isolation:isolate;color:#ffd79a}
 .plate::before{content:'';position:absolute;inset:2px;z-index:-1;background:#0a1a2c;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}
-.motion .start{display:none}
 
 .leg{padding-block:34svh 44svh}
 .col{width:min(620px,47vw)}
@@ -278,7 +277,14 @@ body,nav a,h2 i,.meta,.lead,h1{transition:color .9s}
   const button = document.getElementById('motion');
   const label = () => { const on = root.classList.contains('motion'); button.textContent = on ? 'Full motion' : 'Calm sea'; button.setAttribute('aria-pressed', on); };
   const flip = () => { const on = root.classList.toggle('motion'); try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch {} label(); dispatchEvent(new Event('motionchange')); };
-  button.addEventListener('click', flip); document.getElementById('start').addEventListener('click', () => { flip(); button.focus({preventScroll: true}); }); label();
+  button.addEventListener('click', flip); document.getElementById('start').addEventListener('click', () => {
+    // Turn on full motion and sail to the port; any scroll, touch or key hands control back
+    if (!root.classList.contains('motion')) flip();
+    const from = scrollY, to = document.getElementById('work').getBoundingClientRect().top + from, stops = ['wheel', 'touchstart', 'keydown', 'pointerdown']; let begin = 0, live = true;
+    const end = () => { live = false; root.style.scrollBehavior = ''; stops.forEach(n => removeEventListener(n, end)); };
+    stops.forEach(n => addEventListener(n, end, {passive: true})); root.style.scrollBehavior = 'auto';
+    requestAnimationFrame(function sail(now) { if (!live) return; begin ||= now; const k = Math.min((now - begin) / 3600, 1); scrollTo(0, from + (to - from) * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2)); k < 1 ? requestAnimationFrame(sail) : end(); });
+  }); label();
 
   const sky = document.getElementById('sky');
   const named = () => { const day = root.classList.contains('day'); sky.querySelector('span').textContent = day ? 'Day' : 'Night'; sky.setAttribute('aria-label', day ? 'Day. Switch to night' : 'Night. Switch to day'); document.querySelector('meta[name=theme-color]').content = day ? '#e6f3f7' : '#030817'; };
